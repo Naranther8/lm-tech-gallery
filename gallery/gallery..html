@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Website</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+
+        h1{
+            margin-top: 20px;
+        }
+
+        .buttons{
+            margin: 20px;
+        }
+
+        button{
+            padding: 10px 20px;
+            margin: 5px;
+            border-color: blue;
+            background-color: black;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: rgb(5, 30, 252);
+            transform: scale(1.14);
+        }
+
+        .gallery{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .gallery img{
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.5s;
+        }
+
+        .gallery img:hover{
+            transform: scale(1.08);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to My Gallery Page</h1>
+
+    <h3>Select Any One Option</h3>
+
+    <div class="buttons">
+        <button type="button" class="flower">Flower</button>
+        <button type="button" class="animals">Animal</button>
+        <button type="button" class="birds">Birds</button>
+        <button type="button"  onclick="shuffleGallery()">shuffle</button>
+       <button class="reset"> reset</button>
+    </div>
+
+    <hr>
+
+    <div class="gallery" id="gallery">
+
+        <img class="animals" src="images/images.jpg" alt="">
+        <img class="animals" src="images/images1.jpg" alt="">
+        <img class="animals" src="images/images2.jpg" alt="">
+        <img class="animals" src="images/images3.jpg" alt="">
+        <img class="animals" src="images/images4.jpg" alt="">
+
+        <img class="birds" src="images/images5.jpg" alt="">
+        <img class="birds" src="images/images6.jpg" alt="">
+        <img class="birds" src="images/images7.jpg" alt="">
+        <img class="birds" src="images/images8.jpg" alt="">
+        <img class="birds" src="images/images9.jpg" alt="">
+
+        <img class=flowers src="images/licensed-image1.jpg" alt="">
+        <img class=flowers src="images/licensed-image2.jpg" alt="">
+        <img class=flowers src="images/licensed-image3.jpg" alt="">
+        <img class=flowers src="images/licensed-image4.jpg" alt="">
+
+    </div>
+
+   
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+
+        function shuffleGallery(){
+
+            const gallery = $("#gallery");
+
+            let images = gallery.children("img").toArray();
+
+            for(let i = images.length - 1; i > 0; i--){
+
+                let j = Math.floor(Math.random() * (i + 1));
+
+                [images[i], images[j]] = [images[j], images[i]];
+            }
+
+           
+            gallery.empty();
+
+           
+            $.each(images, function(index, img){
+
+                gallery.append(img);
+
+            });
+
+        }
+        $(document).ready(function(){
+
+           
+            $(".flower").click(function(){
+
+                $(".animals").hide("slow");
+                $(".birds").hide("slow");
+                $(".flowers").show("slow");
+
+            });
+
+            $(".animals").click(function(){
+
+                $(".flowers").hide("slow");
+                $(".birds").hide("slow");
+                $(".animals").show("slow");
+
+            });
+
+            
+            $(".birds").click(function(){
+
+                $(".flowers").hide("slow");
+                $(".animals").hide("slow");
+                $(".birds").show("slow");
+
+            });
+
+            
+            $(".reset").click(function(){
+
+                $(".flowers").show("slow");
+                $(".animals").show("slow");
+                $(".birds").show("slow");
+
+            });
+
+        });
+       
+
+    </script>
+
+</body>
+</html>
